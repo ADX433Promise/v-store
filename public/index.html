@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WEX HOST</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<header><a class="brand" href="#"><span class="logo">W</span> WEX <b>HOST</b></a><span class="tag">PRIVATE BOT CLOUD</span></header>
+<main>
+<section id="loginView" class="auth card">
+  <div class="eyebrow">CONTROL YOUR BOTS</div><h1>أهلاً بك في <em>WEX HOST</em></h1>
+  <p class="muted">منصة خاصة لتشغيل وإدارة بوتاتك على مدار الساعة.</p>
+  <form id="loginForm"><label>اسم المستخدم</label><input name="username" autocomplete="username" required>
+  <label>كلمة المرور</label><input name="password" type="password" autocomplete="current-password" required>
+  <button class="primary">تسجيل الدخول <span>←</span></button></form>
+  <div id="loginMsg" class="message"></div>
+  <details><summary>إنشاء حساب بدعوة</summary><form id="registerForm">
+    <label>اسم المستخدم</label><input name="username" required minlength="3">
+    <label>كلمة المرور (10 أحرف على الأقل)</label><input name="password" type="password" required minlength="10">
+    <label>كود الدعوة</label><input name="invite" required>
+    <button class="secondary">إنشاء الحساب</button></form><div id="registerMsg" class="message"></div>
+  </details>
+</section>
+<section id="dashboard" hidden>
+  <div class="welcome"><div><div class="eyebrow">WEX HOST / DASHBOARD</div><h1>لوحة التحكم</h1><p class="muted">إدارة بوتاتك من مكان واحد.</p></div><button id="logout" class="secondary small">تسجيل الخروج</button></div>
+  <div class="stats"><div class="stat card"><span>البوتات</span><strong id="botCount">0</strong></div><div class="stat card"><span>الحساب</span><strong id="userName">—</strong></div><div class="stat card"><span>الصلاحية</span><strong id="userRole">—</strong></div></div>
+  <div class="sectionHead"><div><h2>بوتاتي</h2><p class="muted">ارفع ملفات ZIP ثم شغّل البوت.</p></div><button id="showUpload" class="primary">+ إضافة بوت</button></div>
+  <form id="uploadForm" class="card upload" hidden enctype="multipart/form-data">
+    <h3>إضافة بوت جديد</h3><div class="fields"><div><label>اسم البوت</label><input name="name" placeholder="my-discord-bot" required></div>
+    <div><label>نوع التشغيل</label><select name="runtime"><option value="node">Node.js</option><option value="python">Python</option></select></div>
+    <div><label>ملف التشغيل داخل ZIP</label><input name="entry" placeholder="index.js أو main.py" required></div>
+    <div><label>ملف المشروع ZIP (100MB كحد أقصى)</label><input type="file" name="file" accept=".zip" required></div></div>
+    <div class="actions"><button class="primary">رفع البوت</button><button type="button" id="cancelUpload" class="secondary">إلغاء</button></div><div id="uploadMsg" class="message"></div>
+  </form>
+  <div id="bots" class="botGrid"></div>
+  <section id="adminPanel" class="card admin" hidden><div class="sectionHead"><div><h2>إدارة المستخدمين</h2><p class="muted">أرسل كود دعوة لمستخدم جديد.</p></div><button id="newInvite" class="primary">إنشاء دعوة</button></div><div id="inviteResult" class="message"></div><div id="users"></div></section>
+</section>
+<div id="toast" class="toast"></div>
+</main><footer>WEX HOST <span>•</span> PRIVATE BOT INFRASTRUCTURE</footer>
+<script src="/app.js"></script>
+</body></html>
